@@ -2,7 +2,7 @@ id: org.chipass.ChiPass
 runtime-version: '6.11'
 runtime: org.kde.Platform
 sdk: org.kde.Sdk
-command: ChiPass-wrapper
+command: ChiPass
 finish-args:
   # Wayland display
   - --socket=wayland
@@ -127,12 +127,9 @@ modules:
     sources:
       - type: git
         url: 'https://codeberg.org/ChiPass/ChiPass'
-        tag: 'v2026.09.0'
-        commit: 4d535b477301931c7f8c90d33d0a341c3792914e
-      - type: file
-        path: wrapper.sh
+        tag: 'v2026.11.0'
+        commit: a023dd257f93f9757be24cde39a53b0681048cb6
     post-install:
-      - install -Dm755 wrapper.sh /app/bin/ChiPass-wrapper
       - |
         for f in COPYING LICENSE*; do
           install -Dm644 $f /app/share/licenses/org.chipass.ChiPass/$f
