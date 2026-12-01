@@ -127,8 +127,8 @@ modules:
     sources:
       - type: git
         url: 'https://codeberg.org/ChiPass/ChiPass'
-        tag: 'v2026.11.0'
-        commit: a023dd257f93f9757be24cde39a53b0681048cb6
+        tag: 'v2026.11.1'
+        commit: 1a74741ae475a3147209fa31903ab4c86504bf4a
     post-install:
       - |
         for f in COPYING LICENSE*; do
