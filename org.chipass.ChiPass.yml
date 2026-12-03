@@ -52,9 +52,8 @@ modules:
     sources:
       - type: git
         url: 'https://github.com/madler/zlib'
-        # tag: 'v1.3.2'
-        # needs this commit to work around an issue with `ints.h`
-        commit: cb14dc9ade3759352417a300e6c2ed73268f1d97
+        tag: 'v1.4'
+        commit: 99623ef7097352da7993ba614161fd6a311e046e
       - type: script
         dest: contrib/minizip/
         dest-filename: autogen.sh
@@ -95,10 +94,14 @@ modules:
     sources:
       - type: git
         url: https://github.com/randombit/botan.git
-        tag: 3.13.0
-        commit: 2a81eef56c96c237e590c27f9a75e60317c9c700
+        tag: 3.14.1
+        commit: 01af88c039fcfaedc418b1af4d6d3a139674e591
     post-install:
       - install -Dm644 -t /app/share/licenses/botan license.txt
+    cleanup:
+      - /bin
+      - /lib/cmake
+      - /lib/python*
 
   - name: pcsclite
     buildsystem: meson
@@ -108,12 +111,42 @@ modules:
     sources:
       - type: git
         url: https://github.com/LudovicRousseau/PCSC
-        tag: 2.5.1
-        commit: 09138d7f7d02c714b004d9850f28727fbcc48a97
+        tag: 2.5.4
+        commit: a9848cc4f119903f338fb3231c030640d7ca8932
     cleanup:
+      - /etc
       - /bin
+      - /sbin
+      - /lib/systemd
+      - /sysusers.d
+      - /share
+
     post-install:
       - install -Dm644 -t /app/share/licenses/pcsclite ../COPYING
+
+  - name: asciidoctor
+    buildsystem: simple
+    build-commands:
+      - gem install --ignore-dependencies --no-user-install --verbose --local
+                    --install-dir /app/lib/ruby/gems/3.3.0 --bindir /app/bin
+                    asciidoctor-2.0.26.gem
+    sources:
+      - type: file
+        url: https://rubygems.org/downloads/asciidoctor-2.0.26.gem
+        sha256: 16e3accf1fc206bbd6335848649d7fd65f31d2daa60d85af13d47a8ee4b071c1
+    cleanup:
+      - '*'
+
+    modules:
+      - name: ruby
+        config-opts:
+          - --disable-install-doc
+        sources:
+          - type: archive
+            url: https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.gz
+            sha256: d0438ee291b0cacaf97c7a71df4c939d7f3265c8c2d1b8ffe27311f71fc680b0
+        cleanup:
+          - '*'
 
   - name: ChiPass
     buildsystem: cmake-ninja
@@ -121,14 +154,13 @@ modules:
       - -DCMAKE_BUILD_TYPE=Release
       - -DCHIPASS_DIST_TYPE=Flatpak
       - -DCHIPASS_WITH_UPDATE_CHECK=OFF
-      - -DCHIPASS_WITH_MANUAL=OFF
       - -DCHIPASS_WITH_TESTS=OFF
       - -DCHIPASS_WITH_FDOSECRETS=OFF
     sources:
       - type: git
         url: 'https://codeberg.org/ChiPass/ChiPass'
-        tag: 'v2026.11.1'
-        commit: 1a74741ae475a3147209fa31903ab4c86504bf4a
+        tag: 'v2026.11.2'
+        commit: cde194916edba60561017ce136fd7815e84ef888
     post-install:
       - |
         for f in COPYING LICENSE*; do
