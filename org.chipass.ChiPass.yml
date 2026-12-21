@@ -161,6 +161,10 @@ modules:
         url: 'https://codeberg.org/ChiPass/ChiPass'
         tag: 'v2026.11.2'
         commit: cde194916edba60561017ce136fd7815e84ef888
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+          is-main-source: true
     post-install:
       - |
         for f in COPYING LICENSE*; do
